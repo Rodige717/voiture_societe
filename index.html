@@ -794,6 +794,9 @@ footer a { margin:0 8px; }
     <p class="sub">Dernière étape : jusqu'à 3 offres de concessionnaires vous attendent.</p>
     <div class="err" id="err4"></div>
     <form id="formContact" onsubmit="return false;" autocomplete="on">
+      <input type="hidden" id="campaignid" name="campaignid" value="">
+      <input type="hidden" id="adsetid"    name="adsetid"    value="">
+      <input type="hidden" id="adid"       name="adid"       value="">
 
       <div class="field">
         <label for="email">Adresse mail professionnelle</label>
@@ -1288,6 +1291,27 @@ var tracking = {
   ttclid:       p('ttclid'),   /* identifiant de clic TikTok */
   referrer:     document.referrer || ''
 };
+
+/* Identifiants d'annonce, même nommage que les formulaires instantanés Meta,
+   pour que le mappage Zapier soit identique des deux côtés.
+   Repli : les annonces existantes portent déjà utm_campaign={{campaign.id}}
+   et utm_content={{ad.id}}. On les réutilise quand campaignid / adid sont
+   absents, mais seulement si la valeur est entièrement numérique — un nom de
+   campagne ne doit jamais atterrir dans un champ d'identifiant.
+   adsetid n'a pas d'équivalent UTM : il reste vide s'il n'est pas passé.
+   Les champs cachés du formulaire ne servent qu'à rendre les valeurs lisibles
+   dans le DOM : le lead part en JSON, pas par un submit HTML. */
+(function idsAnnonce(){
+  function num(v){ return /^[0-9]+$/.test(v) ? v : ''; }
+  tracking.campaignid = p('campaignid') || num(tracking.utm_campaign);
+  tracking.adsetid    = p('adsetid');
+  tracking.adid       = p('adid')       || num(tracking.utm_content);
+  ['campaignid','adsetid','adid'].forEach(function(k){
+    var el = document.getElementById(k);
+    if (el) el.value = tracking[k] || '';
+  });
+})();
+
 
 /* Canal final : quatre valeurs seulement, GPT / ADW / TTK / FBA.
    ChatGPT, Google et TikTok sont identifiés explicitement ; tout le reste
@@ -1922,6 +1946,9 @@ function envoyer(){
     oppref: tracking.oppref,
     gclid:  tracking.gclid,
     ttclid: tracking.ttclid,
+    campaignid: tracking.campaignid,
+    adsetid: tracking.adsetid,
+    adid: tracking.adid,
     referrer: tracking.referrer,
     source: tracking.canal,
     formulaire: FORMULAIRE,
