@@ -290,6 +290,23 @@ main { flex:1; padding:22px 20px 56px; }
 #rebond .q .sousq { font-size:13px; font-weight:500; color:var(--muted); margin:-6px 0 10px; }
 #rebond .opt { padding:13px 14px; font-size:15px; }
 #rebond .opt .hint { font-size:12.5px; }
+#rebond .fam {
+  font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+  color:#4a7396; margin:16px 0 8px;
+}
+#rebond .q > .fam:first-of-type { margin-top:4px; }
+#rebond .sortie {
+  display:block; width:100%; margin-top:14px; padding:10px 0;
+  background:none; border:0; font-family:inherit; font-size:15px; font-weight:700;
+  color:var(--ink2); text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+#rebond .sortie:hover { color:var(--ink); }
+#rebond .recap { list-style:none; margin:0 0 14px; padding:12px 14px; background:var(--white);
+  border:1px solid var(--border); border-radius:12px; }
+#rebond .recap li { font-size:14px; color:var(--ink2); line-height:1.6; display:flex; gap:6px; align-items:baseline; }
+#rebond .recap li b { flex:0 0 auto; white-space:nowrap; }
+#rebond .recap li b { color:var(--ink); font-weight:700; }
+#rebond .recap li span { flex:1 1 auto; }
 .rebond-ok { text-align:center; padding:6px 0; }
 .rebond-ok b { display:block; font-size:16px; font-weight:800; margin-bottom:6px; }
 .rebond-ok span { font-size:14px; color:var(--ink2); line-height:1.5; }
@@ -852,6 +869,32 @@ footer a { margin:0 8px; }
       <span class="gratuit">Gratuit et sans engagement</span><span class="nbq">4 questions</span>
 
       <div class="q on" data-q="1">
+        <p>Que souhaitez-vous comparer ?</p>
+        <p class="sousq">Plusieurs choix possibles.</p>
+
+        <p class="fam">La protection de vos biens et de votre activité</p>
+        <button class="opt multi" data-a="besoins" data-g="pro" data-v="Responsabilité civile professionnelle">Responsabilité civile pro<span class="hint">RC Pro</span></button>
+        <button class="opt multi" data-a="besoins" data-g="pro" data-v="Multirisques professionnels">Multirisques professionnels<span class="hint">Locaux, matériel</span></button>
+        <button class="opt multi" data-a="besoins" data-g="pro" data-v="Véhicule et flotte d'entreprise">Véhicule et flotte<span class="hint">Auto, utilitaire</span></button>
+        <button class="opt multi" data-a="besoins" data-g="pro" data-v="Assurance décennale">Décennale<span class="hint">Bâtiment</span></button>
+
+        <p class="fam">Votre protection en tant que dirigeant</p>
+        <button class="opt multi" data-a="besoins" data-g="dir" data-v="Complémentaire santé">Complémentaire santé<span class="hint">Frais de santé</span></button>
+        <button class="opt multi" data-a="besoins" data-g="dir" data-v="Prévoyance">Prévoyance<span class="hint">Arrêt de travail</span></button>
+        <button class="opt multi" data-a="besoins" data-g="dir" data-v="Retraite complémentaire">Retraite complémentaire<span class="hint">PER, impôts</span></button>
+        <button class="opt multi" data-a="besoins" data-g="dir" data-v="Gestion de patrimoine">Gestion de patrimoine<span class="hint">Épargne</span></button>
+
+        <p class="fam">La protection sociale de vos salariés</p>
+        <button class="opt multi" data-a="besoins" data-g="sal" data-v="Mutuelle d'entreprise">Mutuelle d'entreprise<span class="hint">Obligatoire</span></button>
+        <button class="opt multi" data-a="besoins" data-g="sal" data-v="Prévoyance collective">Prévoyance collective</button>
+        <button class="opt multi" data-a="besoins" data-g="sal" data-v="Complémentaire retraite salariés">Complémentaire retraite</button>
+
+        <p class="sousq rebond-ko" id="rebondMsg" style="display:none">Sélectionnez au moins un sujet pour continuer.</p>
+        <button class="btn" type="button" id="rebondNext">Continuer</button>
+        <button type="button" class="sortie" id="rebondSortie">Aucun, je suis déjà bien couvert</button>
+      </div>
+
+      <div class="q" data-q="2">
         <p>Quel est votre statut professionnel ?</p>
         <button class="opt" data-a="statut" data-v="Auto-entrepreneur">Auto-entrepreneur<span class="hint">Micro-entreprise</span></button>
         <button class="opt" data-a="statut" data-v="Gérant TNS">Gérant TNS<span class="hint">EURL, SARL</span></button>
@@ -859,14 +902,12 @@ footer a { margin:0 8px; }
         <button class="opt" data-a="statut" data-v="Profession libérale">Profession libérale<span class="hint">Santé, droit, conseil…</span></button>
       </div>
 
-      <div class="q" data-q="2">
-        <p>Qu'est-ce qui vous intéresse ?</p>
-        <p class="sousq">Plusieurs choix possibles.</p>
-        <button class="opt multi" data-a="besoins" data-v="Mutuelle santé">Mutuelle santé<span class="hint">Frais de santé</span></button>
-        <button class="opt multi" data-a="besoins" data-v="Prévoyance">Prévoyance<span class="hint">Arrêt de travail, invalidité</span></button>
-        <button class="opt multi" data-a="besoins" data-v="Épargne retraite (PER)">Épargne retraite<span class="hint">PER, réduction d'impôt</span></button>
-        <p class="sousq rebond-ko" id="rebondMsg" style="display:none">Sélectionnez au moins un sujet pour continuer.</p>
-        <button class="btn" type="button" id="rebondNext">Continuer</button>
+      <div class="q" data-q="2b">
+        <p>Combien avez-vous de salariés ?</p>
+        <button class="opt" data-a="salaries" data-v="Aucun">Aucun salarié</button>
+        <button class="opt" data-a="salaries" data-v="1 salarié">1 salarié</button>
+        <button class="opt" data-a="salaries" data-v="2 à 9 salariés">2 à 9 salariés</button>
+        <button class="opt" data-a="salaries" data-v="10 salariés et plus">10 salariés et plus</button>
       </div>
 
       <div class="q" data-q="3">
@@ -903,12 +944,25 @@ footer a { margin:0 8px; }
         <button class="opt" data-a="creneau" data-v="Matin">Le matin<span class="hint">10 h – 13 h</span></button>
         <button class="opt" data-a="creneau" data-v="Après-midi">L'après-midi<span class="hint">14 h – 17 h</span></button>
         <button class="opt" data-a="creneau" data-v="Soirée">En soirée<span class="hint">17 h – 20 h</span></button>
-        <p class="legal">En choisissant un créneau, vous acceptez d'être rappelé par un conseiller en assurance au sujet de cette demande, dans les conditions décrites dans notre <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+      </div>
+
+      <div class="q" data-q="c">
+        <p>Dernière étape : confirmez votre demande</p>
+        <p class="sousq">Jusqu'à 3 courtiers partenaires vont étudier votre situation et vous appeler pour vous proposer leur meilleur tarif.</p>
+        <ul class="recap" id="rebondRecap"></ul>
+        <button class="btn" type="button" id="rebondConfirm">Je veux recevoir mes 3 offres gratuites et sans engagement</button>
+        <p class="legal">En confirmant, vous acceptez d'être rappelé par un conseiller en assurance au sujet de cette demande, dans les conditions décrites dans notre <a href="https://hellodevis.fr/politique-de-confidentialite-donnees-personnelles/" target="_blank" rel="noopener">politique de confidentialité</a>. Vous pouvez refuser les offres après les avoir reçues.</p>
+        <button type="button" class="sortie" id="rebondNon">Non merci, je n'ai pas besoin d'assurance</button>
       </div>
 
       <div class="q rebond-ok" data-q="5">
         <b>C'est noté</b>
         <span>Un conseiller en assurance vous rappelle au créneau choisi, avec une comparaison adaptée à votre activité.</span>
+      </div>
+
+      <div class="q rebond-ok" data-q="x">
+        <b>C'est noté</b>
+        <span>Aucune demande d'assurance n'a été envoyée. Vous ne serez pas rappelé à ce sujet.</span>
       </div>
     </section>
   </div>
@@ -2084,15 +2138,21 @@ if (window.clarity) {
    Les coordonnées déjà saisies sont reprises : le prospect ne retape rien. */
 (function(){
   var bloc = document.getElementById('rebond');
-  var rep2 = { statut:'', besoins:[], assure:'', assureur:'', creneau:'' };
+  var rep2 = { statut:'', besoins:[], salaries:'', assure:'', assureur:'', creneau:'' };
   var envoye = false;
 
-  var REB = { 1:'rebond_1_statut', 2:'rebond_2_besoins', 3:'rebond_3_assurance',
-              '3b':'rebond_3b_assureur', 4:'rebond_4_creneau', 5:'rebond_5_envoye' };
+  var REB = { 1:'rebond_1_besoins', 2:'rebond_2_statut', '2b':'rebond_2b_salaries',
+              3:'rebond_3_assurance', '3b':'rebond_3b_assureur', 4:'rebond_4_creneau',
+              c:'rebond_c_confirmation', 5:'rebond_5_envoye', x:'rebond_x_sortie' };
   function voir(n){
     var qs = bloc.querySelectorAll('.q');
     for (var i=0;i<qs.length;i++) qs[i].classList.toggle('on', qs[i].getAttribute('data-q') === String(n));
     if (REB[n]) pister(REB[n]);
+  }
+
+  /* La question « salariés » n'a de sens que si un besoin « protection des salariés » est coché. */
+  function besoinSalaries(){
+    return !!bloc.querySelector('.opt.multi.selected[data-g="sal"]');
   }
 
   var opts = bloc.querySelectorAll('.opt[data-a]');
@@ -2110,10 +2170,11 @@ if (window.clarity) {
       for (var j=0;j<sib.length;j++) sib[j].classList.remove('selected');
       this.classList.add('selected');
       rep2[champ] = v;
-      if (champ === 'statut')  setTimeout(function(){ voir(2); }, 180);
-      if (champ === 'assure')  setTimeout(function(){ voir(v === 'Oui' ? '3b' : 4); }, 180);
-      if (champ === 'assureur')setTimeout(function(){ voir(4); }, 180);
-      if (champ === 'creneau') setTimeout(envoyerAssurance, 180);
+      if (champ === 'statut')   setTimeout(function(){ voir(besoinSalaries() ? '2b' : 3); }, 180);
+      if (champ === 'salaries') setTimeout(function(){ voir(3); }, 180);
+      if (champ === 'assure')   setTimeout(function(){ voir(v === 'Oui' ? '3b' : 4); }, 180);
+      if (champ === 'assureur') setTimeout(function(){ voir(4); }, 180);
+      if (champ === 'creneau')  setTimeout(confirmer, 180);
     });
   }
 
@@ -2132,8 +2193,43 @@ if (window.clarity) {
       pister('rebond_besoins_vide');
       return;
     }
-    voir(3);
+    voir(2);
   });
+
+  /* ---- Sorties explicites : rien n'est envoyé, aucun lead n'est créé. ---- */
+  function sortir(etape){
+    if (envoye) return;
+    envoye = true;
+    voir('x');
+    propriete('rebond', 'assurance_refuse');
+    pister('rebond_refus', { etape: etape, besoins: rep2.besoins.join(', ') });
+  }
+  document.getElementById('rebondSortie').addEventListener('click', function(){ sortir('besoins'); });
+  document.getElementById('rebondNon').addEventListener('click', function(){ sortir('confirmation'); });
+
+  /* ---- Écran de confirmation : c'est ce clic, et lui seul, qui crée le lead. ---- */
+  function confirmer(){
+    var l = document.getElementById('rebondRecap');
+    l.innerHTML = '';
+    function ligne(t, v){
+      if (!v) return;
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = t;
+      var sp = document.createElement('span');
+      sp.textContent = v;
+      li.appendChild(b);
+      li.appendChild(sp);
+      l.appendChild(li);
+    }
+    ligne('Comparaison :', rep2.besoins.join(', '));
+    ligne('Statut :', rep2.statut);
+    ligne('Salariés :', rep2.salaries);
+    ligne('Rappel :', rep2.creneau);
+    ligne('Téléphone :', answers.telephone || 'à confirmer ci-dessus');
+    voir('c');
+  }
+  document.getElementById('rebondConfirm').addEventListener('click', envoyerAssurance);
 
   function envoyerAssurance(){
     if (envoye) return;
@@ -2146,10 +2242,12 @@ if (window.clarity) {
       lead_parent: answers.lead_id || '',
       origine: 'rebond LP vehicule societe',
       statut: rep2.statut,
+      salaries: rep2.salaries,
       besoins: rep2.besoins.join(', '),
       assurance_actuelle: rep2.assure,
       assureur_actuel: rep2.assureur,
       creneau_rappel: rep2.creneau,
+      consentement: 'Oui, je veux recevoir mes 3 offres',
       prenom: answers.prenom || '',
       nom: answers.nom || '',
       email: answers.email || '',
